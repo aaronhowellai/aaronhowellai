@@ -1,6 +1,6 @@
 ## Hey, I'm Aaron. 🌊
 
-`Software Engineer` @ [Mazago](https://mazago.io): Building a developer library for AI agent orchestration.
+`Software Engineer` @ [Mazago](https://mazago.io): Building a macOS music library desktop app... after I bought a Sony Walkman and I wanted to edit music metadata.
  * Follow my page on [LinkedIn](https://www.linkedin.com/company/mazago-io)
 * **Prev.** Software Engineer at **GDS Group**
 ----
