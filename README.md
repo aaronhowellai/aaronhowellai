@@ -8,13 +8,13 @@
 
 * Behold! The dreaded ATS (Application Tracking System). Beloved by rocket-powered recruiters and loathed by candidates, especially in this job market.
  
-* Clearly my application running through assessment criteria that rank it poorly.
+* Clearly my applications were running through automated screening criteria that ranked them poorly.
 
-* So I just built and deployed RegektAI, an autonomous job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run).
+* So I built and deployed **RegektAI**, an autonomous UK job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run).
 
-* It has my CV parsed and has learned it inside out, sources hundreds of jobs through the Google Search API, and screens out job descriptions that score below a set threshold and grading brief against YoE, techstack, and technicalities like graduation dates or whether a job requires a STEM degree.
+* **How the assessment gate works:** It pulls hundreds of live UK roles directly from 62 official Ashby, Greenhouse, and Lever ATS JSON APIs (excluding already-applied companies and cross-board duplicates), scores every JD with a deterministic 0–100 weighted rubric (`55` core stack + `15` secondary stack + `20` role-title fit + `10` UK location fit, minus regex knock-out penalties), and routes candidates through a two-stage OpenAI verification gate (`≥ 63.0` threshold). Stage 2a runs structured Pydantic auditing to separate real dealbreakers from false-positive regex flags, and Stage 2b escalates every surviving role into a native multi-turn tool-calling agent (`read_candidate_cv`, `search_full_jd`, `check_company_history`) that cross-checks my actual CV against the full untruncated JD to catch hidden YoE, graduation-cohort, language, clearance, and STEM-degree gates.
 
-* This was done by engineering a Python and Pydantic v2 backend with a Pareto-benchmarked OpenAI Responses API (gpt-6-luna in low vs medium reasoning vs gemini 3.8 flash) multi-turn tool-calling verifier, Gmail API and MCP integration, Jinja2 responsive HTML digests, SQLite and GCP Firestore deduplication, and containerised deployment (Docker) across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
+* Engineered with a Python and Pydantic v2 backend, a Pareto-benchmarked OpenAI Responses API (`gpt-6-luna` low vs. medium reasoning vs. Vertex AI `gemini-3.8-flash`) verifier, Gmail API and MCP integration, Jinja2 responsive HTML digests (with Dark Mode), SQLite and GCP Firestore deduplication, and containerised deployment (Docker) across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
 ----
 
