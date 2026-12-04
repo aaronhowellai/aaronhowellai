@@ -1,4 +1,4 @@
-## Hey, I'm Aaron. 🌊
+## Hey, I'm Aaron 🌊
 
 `Software Engineer` prev @ **GDS Group**
 
