@@ -26,6 +26,12 @@
 
 * Engineered with a Python and Pydantic v2 backend, a Pareto-benchmarked OpenAI Responses API (`gpt-6-luna` low vs. medium reasoning vs. Vertex AI `gemini-3.8-flash`) verifier, Gmail API and MCP integration, Jinja2 responsive HTML digests (with Dark Mode), SQLite and GCP Firestore deduplication, and containerised deployment (Docker) across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
+### Next Steps?
+
+* I will go ahead and take the opportunity to shoehorn Next.js or React in the project by building myself a microfrontend companion so that I can see cost/volume/performance analytics as well as surface an easy control panel for the settings of assessment criteria, gating thresholds and email frequency.
+
+* After that, I start looking out how to make the filling of ATS forms a bit more painless, because who wants to retype the same answers to the same questions again and again until the end of time...
+
 ----
 
 👇🏾 **For Good Old Fashioned ML/DL**
