@@ -12,6 +12,8 @@
 
 * So I built and deployed **Regekt**, an autonomous UK job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts job sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run), sending me several email job alerts per week featuring only the most aligned jobs with my CV.
 
+  > ***Regekt*** = *( Regex + Reject + Get Rekt )*
+
 👇🏾 **Take a look** 
 
 [![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI) 
