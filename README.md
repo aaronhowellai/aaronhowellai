@@ -16,7 +16,15 @@
 
 👇🏾 **Take a look** 
 
-[![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI) 
+[![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI)
+
+<p align="left">
+  <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/diagrams/system_design_02_target_gcp.jpg" alt="Dockerised Job Intelligence Pipeline on GCP" width="100%" />
+</p>
+
+| Live Production Digest (Mobile Gmail Dark Mode) | Matched Roles & Responsive Dark Footer |
+|---|---|
+| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="280" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="280" /> |
 
 ### Nitty Gritty Details
 
@@ -35,16 +43,6 @@
 ----
 
 👇🏾 **For Good Old Fashioned ML/DL**
-
-<p align="left">
-  <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/diagrams/system_design_02_target_gcp.jpg" alt="Dockerised Job Intelligence Pipeline on GCP" width="100%" />
-</p>
-
-| Live Production Digest (Mobile Gmail Dark Mode) | Matched Roles & Responsive Dark Footer |
-|---|---|
-| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="280" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="280" /> |
-
-----
 
 [![Machine Learning](https://img.shields.io/badge/machine--learning--projects-repository-2ea44f?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=2ea44f)](https://github.com/aaronhowellai/machine-learning-projects)
 
