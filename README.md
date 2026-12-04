@@ -2,7 +2,7 @@
 
 `Software Engineer` prev @ **GDS Group**
 
-
+### Sooo... Job Hunting
 
 * In the past few weeks, I have sent ~300 job applications and have received 42 automated rejection emails so far, sometimes in less than a minute of applying, with no interview invites - even for the most junior roles (incl. internships).
 
@@ -10,15 +10,23 @@
  
 * Clearly my applications were running through automated screening criteria that ranked them poorly.
 
-* So I built and deployed **RegektAI**, an autonomous UK job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run).
+* So I built and deployed **Regekt**, an autonomous UK job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts job sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run), sending me several email job alerts per week featuring only the most aligned jobs with my CV.
 
-* **How the assessment gate works:** It pulls hundreds of live UK roles directly from 62 official Ashby, Greenhouse, and Lever ATS JSON APIs (excluding already-applied companies and cross-board duplicates), scores every JD with a deterministic 0–100 weighted rubric (`55` core stack + `15` secondary stack + `20` role-title fit + `10` UK location fit, minus regex knock-out penalties), and routes candidates through a two-stage OpenAI verification gate (`≥ 63.0` threshold). Stage 2a runs structured Pydantic auditing to separate real dealbreakers from false-positive regex flags, and Stage 2b escalates every surviving role into a native multi-turn tool-calling agent (`read_candidate_cv`, `search_full_jd`, `check_company_history`) that cross-checks my actual CV against the full untruncated JD to catch hidden YoE, graduation-cohort, language, clearance, and STEM-degree gates.
+👇🏾 **Take a look** 
+
+[![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI) 
+
+### Nitty Gritty Details
+
+* **How the assessment gate works:** It pulls hundreds of live UK roles directly from 62 official Ashby, Greenhouse, and Lever ATS JSON APIs (excluding already-applied companies and cross-board duplicates), scores every JD with a deterministic 0–100 weighted rubric (`55` core stack + `15` secondary stack + `20` role-title fit + `10` UK location fit, minus regex knock-out penalties), and routes candidates through a two-stage OpenAI verification gate (`≥ 63.0` threshold).
+
+* Stage 2a runs structured Pydantic auditing to separate real dealbreakers from false-positive regex flags, and Stage 2b escalates every surviving role into a native multi-turn tool-calling agent (`read_candidate_cv`, `search_full_jd`, `check_company_history`) that cross-checks my actual CV against the full untruncated JD to catch hidden YoE, graduation-cohort, language, clearance, and STEM-degree gates.
 
 * Engineered with a Python and Pydantic v2 backend, a Pareto-benchmarked OpenAI Responses API (`gpt-6-luna` low vs. medium reasoning vs. Vertex AI `gemini-3.8-flash`) verifier, Gmail API and MCP integration, Jinja2 responsive HTML digests (with Dark Mode), SQLite and GCP Firestore deduplication, and containerised deployment (Docker) across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
 ----
 
-[![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI)
+👇🏾 **For Good Old Fashioned ML/DL**
 
 [![Machine Learning](https://img.shields.io/badge/machine--learning--projects-repository-2ea44f?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=2ea44f)](https://github.com/aaronhowellai/machine-learning-projects)
 
