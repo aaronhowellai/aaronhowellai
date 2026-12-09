@@ -7,16 +7,42 @@
 * In the past few weeks, I have sent ~300 job applications and have received 42 automated rejection emails so far, sometimes in less than a minute of applying, with no interview invites - even for the most junior roles (incl. internships).
 
 * Behold! The dreaded ATS (Application Tracking System). Beloved by rocket-powered recruiters and loathed by candidates, especially in this job market.
- 
+
 * Clearly my applications were running through automated screening criteria that ranked them poorly.
 
-* So I built and deployed **Regekt**, an autonomous UK job-sourcing pipeline and fail-safe Gmail triage agent in 6 hours that cuts job sourcing noise by 97% across 62 live ATS boards at ~£0.25/month (1m 53s per cloud run), sending me several email job alerts per week featuring only the most aligned jobs with my CV.
+* So I built and deployed **Regekt**, an autonomous UK and EMEA-Remote job-sourcing pipeline, fail-safe Gmail triage agent, and React telemetry dashboard that screens **190 verified sources across 11 ATS and feed connectors** every weekday morning at 07:30 UK (~13s live crawl, ~£0.016 per 100 jobs screened), cutting sourcing noise down to only the roles genuinely aligned with my CV.
 
   > ***Regekt*** = *( Regex + Reject + Get Rekt )*
 
-👇🏾 **Take a look** 
+👇🏾 **Take a look**
 
 [![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI)
+
+### Telemetry Dashboard
+
+I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboard backed by **FastAPI** (`GET /api/metrics`, `GET /api/health`) so I can inspect live pipeline economics, board coverage, rubric weights, knock-out rules, and model evaluation results in one place with zero hardcoded UI metrics.
+
+* **Overview & Sources:** Live KPI cards (cost per 100 jobs with real-time ECB `USD -> GBP` FX conversion and a GBP/USD currency switcher, 190 monitored sources, average score, and screening pass rate), breakdown across three target verticals (`Previous-Job-Parity`, `Early-Career UK`, `AI-Native Startups`), and per-ATS source distribution with an expandable `View companies` drawer.
+
+<p align="left">
+  <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/dashboard_overview_sources.png" alt="RegektAI Telemetry Dashboard Overview and Sources" width="100%" />
+</p>
+
+* **Scoring Pipeline & Rubric Weights:** Breaks down the 3-stage assessment flow (`Crawl & Location Gate`, `Deterministic Rubric`, `LLM Audit & Failover`) alongside interactive `Rubric Weights`, `KO Rules`, and `Model Evals` tabs dynamically hydrated from Python config and benchmark artifacts.
+
+<p align="left">
+  <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/dashboard_evaluation_rubric.png" alt="RegektAI Telemetry Dashboard Evaluation Pipeline and Rubric Weights" width="100%" />
+</p>
+
+* **KO Rules & False-Positive Rescues:** Surfaces how Stage 2 LLM verification rescues regex false positives (OR-list languages, optional nice-to-have gates, CS fundamentals without a CS degree, sponsored clearance) while hard-capping real dealbreakers (seniority/YoE ceiling, mandatory STEM/PhD degree, active SC/DV clearance, non-target location, paid training/fee bonds) at `<= 40`.
+
+<p align="left">
+  <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/dashboard_ko_rules.png" alt="RegektAI Telemetry Dashboard KO Rules and False-Positive Rescues" width="100%" />
+</p>
+
+* **Dashboard stack & verification:** React 19, TypeScript (strict), Vite, FastAPI, live ECB FX (`frankfurter.app` with 6h cache), pure `Inter` typography with `tabular-nums`, OpenAI Platform-inspired monochrome hairline styling, Vitest + React Testing Library, and Playwright visual checks.
+
+### Architecture & Live Email Digest
 
 <p align="left">
   <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/diagrams/system_design_02_target_gcp.jpg" alt="Dockerised Job Intelligence Pipeline on GCP" width="100%" />
@@ -28,23 +54,20 @@
 
 ### Nitty Gritty Details
 
-* **How the assessment gate works:** It pulls hundreds of live UK roles directly from 62 official Ashby, Greenhouse, and Lever ATS JSON APIs (excluding already-applied companies and cross-board duplicates), scores every JD with a deterministic 0–100 weighted rubric (`55` core stack + `15` secondary stack + `20` role-title fit + `10` UK location fit, minus regex knock-out penalties), and routes candidates through a two-stage OpenAI verification gate (`≥ 63.0` threshold).
+* **How the assessment gate works:** It pulls hundreds of live UK and EMEA-Remote roles directly from 190 verified sources across 11 connectors (`Ashby`, `Greenhouse`, `Lever`, `Workable`, `Pinpoint`, `SmartRecruiters`, `Teamtailor`, `Recruitee`, `Personio`, `HN Who is Hiring`, and `Remotive`), excluding already-applied companies and cross-board duplicates. Every job is scored with a deterministic 0-100 weighted rubric (`55` core stack + `20` role-title fit + `15` secondary stack + `10` UK/regional remote fit, minus regex knock-out penalties), then routed through a two-stage LLM verification gate (`>= 70.0` threshold, cap 12/day).
 
-* Stage 2a runs structured Pydantic auditing to separate real dealbreakers from false-positive regex flags, and Stage 2b escalates every surviving role into a native multi-turn tool-calling agent (`read_candidate_cv`, `search_full_jd`, `check_company_history`) that cross-checks my actual CV against the full untruncated JD to catch hidden YoE, graduation-cohort, language, clearance, and STEM-degree gates (I have a BA in design... don't ask).
+* **Pareto-benchmarked verification & failover:** I ran a stratified 50-job benchmark (70 calls/model with 3x repeat runs on 10 borderline jobs) across 6 OpenRouter/OpenAI model and reasoning configurations (`gpt-6-luna`, `meta/muse-ember`, and `reflection/beam-1.0` at `low` and `medium` effort). Only `gpt-6-luna:low` (`0.966` composite, 0% KO leak, 0% flip rate, `$0.0202`/100 jobs) and `meta/muse-ember:low` (`0.972` composite, `$0.0343`/100 jobs) sat on the Pareto frontier, so production runs `gpt-6-luna:low` as lead with an automatic OpenRouter circuit-breaker failover to `meta/muse-ember:low`.
 
-* Engineered with a Python and Pydantic v2 backend, a Pareto-benchmarked OpenAI Responses API (`gpt-6-luna` low vs. medium reasoning vs. Vertex AI `gemini-3.8-flash`) verifier, Gmail API and MCP integration, Jinja2 responsive HTML digests (with Dark Mode), SQLite and GCP Firestore deduplication, and containerised deployment (Docker) across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
+* **Full production stack:** Python 3.14, FastAPI, Pydantic v2, React 19, TypeScript, Vite, OpenAI Responses API + OpenRouter failover, Gmail API and MCP integration, Jinja2 responsive HTML digests (Light & Dark Mode), SQLite and GCP Firestore deduplication, and Dockerised deployment across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
 ### Next Steps?
 
-* I will go ahead and take the opportunity to shoehorn Next.js or React in the project by building myself a microfrontend companion so that I can see cost/volume/performance analytics as well as surface an easy control panel for the settings of assessment criteria, gating thresholds and email frequency.
+* Next up for the dashboard: adding a filterable table of returned jobs with direct apply links, a 14-run historical trend chart for score and volume over time, and a live circuit-breaker/triage health indicator.
 
-* After that, I start looking out how to make the filling of ATS forms a bit more painless, because who wants to retype the same answers to the same questions again and again until the end of time...
+* After that, making ATS form filling a bit more painless, because who wants to retype the same answers to the same questions again and again until the end of time...
 
 ----
 
 👇🏾 **For Good Old Fashioned ML/DL**
 
 [![Machine Learning](https://img.shields.io/badge/machine--learning--projects-repository-2ea44f?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=2ea44f)](https://github.com/aaronhowellai/machine-learning-projects)
-
-
-
