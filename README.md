@@ -58,7 +58,7 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 * **Pareto-benchmarked verification & failover:** I ran a stratified 50-job benchmark (70 calls/model with 3x repeat runs on 10 borderline jobs) across 6 OpenRouter/OpenAI model and reasoning configurations (`gpt-6-luna`, `meta/muse-ember`, and `reflection/beam-1.0` at `low` and `medium` effort). Only `gpt-6-luna:low` (`0.966` composite, 0% KO leak, 0% flip rate, `$0.0202`/100 jobs) and `meta/muse-ember:low` (`0.972` composite, `$0.0343`/100 jobs) sat on the Pareto frontier, so production runs `gpt-6-luna:low` as lead with an automatic OpenRouter circuit-breaker failover to `meta/muse-ember:low`.
 
-* **Full production stack:** Python 3.14, FastAPI, Pydantic v2, React 19, TypeScript, Vite, OpenAI Responses API + OpenRouter failover, Gmail API and MCP integration, Jinja2 responsive HTML digests (Light & Dark Mode), SQLite and GCP Firestore deduplication, and Dockerised deployment across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
+* **Full production stack:** Python, FastAPI, Pydantic v2, React 19, TypeScript, Vite, OpenAI Responses API + OpenRouter failover, Gmail API and MCP integration, Jinja2 responsive HTML digests (Light & Dark Mode), SQLite and GCP Firestore deduplication, and Dockerised deployment across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
 ### Next Steps?
 
