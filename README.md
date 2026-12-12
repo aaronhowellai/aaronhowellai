@@ -58,6 +58,8 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 * **Pareto-benchmarked verification & failover:** I ran a stratified 50-job benchmark (70 calls/model with 3x repeat runs on 10 borderline jobs) across 6 OpenRouter/OpenAI model and reasoning configurations (`gpt-6-luna`, `meta/muse-ember`, and `reflection/beam-1.0` at `low` and `medium` effort). Only `gpt-6-luna:low` (`0.966` composite, 0% KO leak, 0% flip rate, `$0.0202`/100 jobs) and `meta/muse-ember:low` (`0.972` composite, `$0.0343`/100 jobs) sat on the Pareto frontier, so production runs `gpt-6-luna:low` as lead with an automatic OpenRouter circuit-breaker failover to `meta/muse-ember:low`.
 
+* **Concurrency & serverless GCP compute:** Runs on **GCP Cloud Run Jobs** (managed, automated, scalable serverless containerised compute on `2 vCPU / 2Gi RAM` that scales straight to zero between runs so I can maximise crawl volume at ~£0.50-£1.00/month), triggered by **Cloud Scheduler** managed cron jobs (`30 7 * * *` daily UK crawl and `0 */2 * * *` 2-hour overflow drain). Inside the pipeline, 6 bounded Python `ThreadPoolExecutor` pools (`64` crawl workers, `8` web/Google Jobs verification workers, parallel Stage 2b LLM verification, and `6` Stage 3 prep workers) parallelise I/O-bound network calls without `asyncio` or multiprocessing overhead.
+
 * **Full production stack:** Python, FastAPI, Pydantic v2, React 19, TypeScript, Vite, OpenAI Responses API + OpenRouter failover, Gmail API and MCP integration, Jinja2 responsive HTML digests (Light & Dark Mode), SQLite and GCP Firestore deduplication, and Dockerised deployment across GCP Cloud Run Jobs, Cloud Scheduler, Secret Manager, Cloud Build, and Artifact Registry.
 
 ### Next Steps?
