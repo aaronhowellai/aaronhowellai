@@ -10,7 +10,7 @@
 
 * Clearly my applications were running through automated screening criteria that ranked them poorly.
 
-* So I built and deployed **Regekt**, an autonomous UK and EMEA-Remote job-sourcing pipeline, fail-safe Gmail triage agent, and React telemetry dashboard that screens **893 verified sources across 20 ATS, self-hosted FAANG+, startup sitemap, and search connectors** daily at 07:30 UK (~2m live crawl on GCP Cloud Run, ~£0.016 per 100 jobs screened) with Stage 3 zero-Chrome application prep docs and spaced overflow email batching (max 10/email, >= 2h spacing), cutting sourcing noise down to only the roles genuinely aligned with my CV.
+* So I built and deployed **Regekt**, an autonomous UK and EMEA-Remote job-sourcing pipeline, fail-safe Gmail triage agent, and React telemetry dashboard that screens **1,017 verified sources across 20 ATS, self-hosted FAANG+, startup sitemap, and search connectors** daily at 07:30 UK (~2m live crawl on GCP Cloud Run, ~£0.016 per 100 jobs screened) with Stage 3 zero-Chrome application prep docs and spaced overflow email batching (max 10/email, >= 2h spacing), cutting sourcing noise down to only the roles genuinely aligned with my CV.
 
   > ***Regekt*** = *( Regex + Reject + Get Rekt )*
 
@@ -22,7 +22,7 @@
 
 I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboard backed by **FastAPI** (`GET /api/metrics`, `GET /api/health`) so I can inspect live pipeline economics, board coverage, rubric weights, knock-out rules, and model evaluation results in one place with zero hardcoded UI metrics.
 
-* **Overview & Sources:** Live KPI cards (cost per 100 jobs with real-time ECB `USD -> GBP` FX conversion and a GBP/USD currency switcher, 893 monitored sources, average score, and screening pass rate), breakdown across three target verticals (`Previous-Job-Parity`, `Early-Career UK`, `AI-Native Startups`), and per-ATS source distribution with an expandable `View companies` drawer.
+* **Overview & Sources:** Live KPI cards (cost per 100 jobs with real-time ECB `USD -> GBP` FX conversion and a GBP/USD currency switcher, 1,017 monitored sources, average score, and screening pass rate), breakdown across three target verticals (`Previous-Job-Parity`, `Early-Career UK`, `AI-Native Startups`), and per-ATS source distribution with an expandable `View companies` drawer.
 
 <p align="left">
   <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/dashboard_overview_sources.png" alt="RegektAI Telemetry Dashboard Overview and Sources" width="100%" />
@@ -54,7 +54,7 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 ### Nitty Gritty Details
 
-* **How the assessment gate works:** It pulls hundreds of live UK and EMEA-Remote roles directly from 893 verified sources across 20 connectors (`Ashby`, `Greenhouse`, `Lever` US/EU, `Workable`, `Pinpoint`, `SmartRecruiters`, `Teamtailor`, `Recruitee`, `Personio`, `Rippling`, `BambooHR`, `Google & DeepMind`, `Amazon`, `Apple`, `Netflix`, `Sitemap Careers`, `HN Who is Hiring`, `Remotive`, `Brave/Serper Direct`, and `SerpApi Google Jobs` 2-hop), excluding already-applied companies and cross-board duplicates. Every job is scored with a deterministic 0-100 weighted rubric (`55` core stack + `20` role-title fit + `15` secondary stack + `10` UK/regional remote fit, minus regex knock-out penalties), then routed through a two-stage LLM verification gate (`>= 70.0` threshold, max 10/email with Firestore overflow queue and >= 2h spacing).
+* **How the assessment gate works:** It pulls hundreds of live UK and EMEA-Remote roles directly from 1,017 verified sources across 20 connectors (`Ashby`, `Greenhouse`, `Lever` US/EU, `Workable`, `Pinpoint`, `SmartRecruiters`, `Teamtailor`, `Recruitee`, `Personio`, `Rippling`, `BambooHR`, `Google & DeepMind`, `Amazon`, `Apple`, `Netflix`, `Sitemap Careers`, `HN Who is Hiring`, `Remotive`, `Brave/Serper Direct`, and `SerpApi Google Jobs` 2-hop), excluding already-applied companies and cross-board duplicates. Every job is scored with a deterministic 0-100 weighted rubric (`55` core stack + `20` role-title fit + `15` secondary stack + `10` UK/regional remote fit, minus regex knock-out penalties), then routed through a two-stage LLM verification gate (`>= 70.0` threshold, max 10/email with Firestore overflow queue and >= 2h spacing).
 
 * **Pareto-benchmarked verification & failover:** I ran a stratified 50-job benchmark (70 calls/model with 3x repeat runs on 10 borderline jobs) across 6 OpenRouter/OpenAI model and reasoning configurations (`gpt-6-luna`, `meta/muse-ember`, and `reflection/beam-1.0` at `low` and `medium` effort). Only `gpt-6-luna:low` (`0.966` composite, 0% KO leak, 0% flip rate, `$0.0202`/100 jobs) and `meta/muse-ember:low` (`0.972` composite, `$0.0343`/100 jobs) sat on the Pareto frontier, so production runs `gpt-6-luna:low` as lead with an automatic OpenRouter circuit-breaker failover to `meta/muse-ember:low`.
 
