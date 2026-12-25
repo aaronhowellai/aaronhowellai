@@ -17,6 +17,7 @@
 👇🏾 **Take a look**
 
 [![RegektAI](https://img.shields.io/badge/RegektAI-repository-0070c9?logo=probot&logoColor=white)](https://github.com/aaronhowellai/RegektAI)
+[![Live Telemetry Dashboard](https://img.shields.io/badge/Live_Telemetry_Dashboard-regekt.mazago.io-111111?logo=googlecloud&logoColor=white)](https://regekt.mazago.io)
 
 ### Telemetry Dashboard
 
