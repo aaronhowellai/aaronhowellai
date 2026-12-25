@@ -42,15 +42,17 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 * **Dashboard stack & verification:** React 19, TypeScript (strict), Vite, FastAPI, live ECB FX (`frankfurter.app` with 6h cache), pure `Inter` typography with `tabular-nums`, OpenAI Platform-inspired monochrome hairline styling, Vitest + React Testing Library, and Playwright visual checks.
 
-### Architecture & Live Email Digest
+### Architecture, Live Email Digest & Meta WhatsApp Cloud API Alerts
 
 <p align="left">
   <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/diagrams/system_design_02_target_gcp.png" alt="Dockerised RegektAI Pipeline on GCP" width="100%" />
 </p>
 
-| Live Production Digest (Mobile Gmail Dark Mode) | Matched Roles & Responsive Dark Footer |
-|---|---|
-| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="280" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="280" /> |
+* **Meta WhatsApp Cloud API Alert Design:** Built as a **link-free, compact bold inbox ping** (`*x new role(s)* just landed in your Gmail inbox. Check it to review and apply.`) via a Meta-approved Utility template (`regektai_inbox_alert`) with automatic text fallback inside the 24h service window. Keeping links out of WhatsApp prevents Meta marketing reclassification while Gmail delivers the full HTML digest and Stage 3 prep doc; replying `STOP`, `START`, or `SLEEP <hours>` hits the scale-to-zero `regektai-whatsapp-webhook` Cloud Run service and updates Firestore preferences live.
+
+| Live Production Digest (Gmail Dark Mode) | Matched Roles & Dark Footer | Live WhatsApp Cloud API Flash Ping |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/whatsapp_flash_mobile.png" alt="RegektAI live Meta WhatsApp Cloud API Flash alert paired with Gmail notification" width="250" /> |
 
 ### Nitty Gritty Details
 
