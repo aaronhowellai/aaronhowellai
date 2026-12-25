@@ -52,7 +52,7 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 | Live Production Digest (Gmail Dark Mode) | Matched Roles & Dark Footer | Live WhatsApp Cloud API Flash Ping |
 |---|---|---|
-| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/whatsapp_flash_mobile.png" alt="RegektAI live Meta WhatsApp Cloud API Flash alert paired with Gmail notification" width="250" /> |
+| <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_top.jpg" alt="RegektAI live production email digest top" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/email_digest_mobile_bottom.jpg" alt="RegektAI live production email digest bottom" width="250" /> | <img src="https://raw.githubusercontent.com/aaronhowellai/RegektAI/main/docs/screenshots/whatsapp_flash_mobile.jpg" alt="RegektAI live Meta WhatsApp Cloud API Flash alert paired with Gmail notification" width="250" /> |
 
 ### Nitty Gritty Details
 
