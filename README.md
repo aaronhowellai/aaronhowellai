@@ -85,4 +85,4 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 [![Machine Learning](https://img.shields.io/badge/machine--learning--projects-repository-2ea44f?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=2ea44f)](https://github.com/aaronhowellai/machine-learning-projects)
 
-[![Software Engineering](https://img.shields.io/badge/software--engineering-repository-2ea44f?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=ff2c2c)](https://github.com/aaronhowellai/software-engineering)
+[![Software Engineering](https://img.shields.io/badge/software--engineering-repository-154a9b?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=white)](https://github.com/aaronhowellai/software-engineering)
