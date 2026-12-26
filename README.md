@@ -12,6 +12,10 @@
 
 * So I built and deployed **Regekt**, an autonomous UK and EMEA-Remote job-sourcing pipeline, fail-safe Gmail triage agent, Meta WhatsApp Cloud API Flash notifier, and React telemetry dashboard that screens **4,870 verified sources across 24 ATS, enterprise, self-hosted FAANG+, startup sitemap, and search connectors** daily at 07:30 UK plus bi-hourly intraday `<24h` Flash sweeps (~7.5m full crawl on GCP Cloud Run, ~£0.016 per 100 jobs screened, ~£1.38/mo net GCP + OpenAI compute) with Stage 3 zero-Chrome Google Doc prep + Best-Fit CV recommendations and spaced overflow email batching (max 10/email, >= 2h spacing) - cutting sourcing noise down to only the roles genuinely aligned with my CV and converting into active engineering interviews.
 
+  * I have landed **4 interviews** with Regekt since launching.
+
+---
+
   > ***Regekt*** = *( Regex + Reject + Get Rekt )*
 
 👇🏾 **Take a look**
