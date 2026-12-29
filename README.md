@@ -81,7 +81,7 @@ I built a read-only **React 19 + TypeScript (strict) + Vite** telemetry dashboar
 
 ----
 
-👇🏾 **For Good Old Fashioned ML/DL & Software Engineering**
+👇🏾 **For Good Old Fashioned Computer Science, Software Engineering, and ML/DL**
 
 [![Software Engineering](https://img.shields.io/badge/software--engineering-repository-154a9b?logo=https%3A%2F%2Fstatic-00.iconduck.com%2Fassets.00%2Frobot-emoji-2048x2044-kay057lt.png&logoColor=white)](https://github.com/aaronhowellai/software-engineering)
 
